@@ -14,7 +14,7 @@
 
 ***
 
-A continuación se procederá a explicar el problema que hace enfrente este proyeto:
+### A continuación se procederá a explicar el problema que hace enfrente este proyeto:
 
 ***
 
