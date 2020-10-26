@@ -3,13 +3,13 @@
 ***
 ## Proyecto realizado por:
 
-Adrián González Jiménez
+* Adrián González Jiménez
 
-Luis Andrey Zuñiga
+* Luis Andrey Zuñiga
 
 ## Instituto tecnológico de Costa Rica
 
-Algoritmos y estructuras de datos 2
+## Algoritmos y estructuras de datos 2
 
 
 ***
