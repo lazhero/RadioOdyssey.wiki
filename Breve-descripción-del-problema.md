@@ -2,7 +2,9 @@
 
 ***
 Proyecto realizado por:
+
 Adrián González Jiménez
+
 Luis Andrey Zuñiga
 
 Instituto tecnológico de Costa Rica
