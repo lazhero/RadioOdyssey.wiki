@@ -13,8 +13,9 @@ ejemplos como: formulación de directorios de archivos, lectura de la metadata, 
 Empieza con la clase nodo que contiene una referencia de un nodo adelante y otro atrás de él, tal y como se demuestra a continuación
 ``
 class DoubleNode {
-private:
-    T *Data;
-    DoubleNode<T> *Front;
-    DoubleNode<T> *Back;
+  private:
+      T *Data;
+      DoubleNode<T> *Front;
+      DoubleNode<T> *Back;
+
 ``
