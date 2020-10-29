@@ -10,10 +10,11 @@ Es una estructura de datos donde estos (sus nodos) poseen una referencia del nod
 Era necesario en multitud de partes contar con una estructura de datos que permitiera el uso dinámico de multiples datos
 ejemplos como: formulación de directorios de archivos, lectura de la metadata, visualización de items, entre muchos más
 ## ¿Como la implementamos?
-Empieza con la clase nodo que contiene una referencia de un nodo adelante y otro atrás de él, tal y como se demuestra a continuación
+Empieza con la clase nodo que contiene una referencia de un nodo adelante y otro atrás de él, tal y como se demuestra a continuación y un campo de información que en este caso es genérica.
 
 ```
 class DoubleNode {
+private:
     T *Data;
     DoubleNode<T> *Front;
     DoubleNode<T> *Back;
@@ -21,3 +22,24 @@ class DoubleNode {
 ```
 
 
+Las listas enlazadas están conformadas por nodos que cumplen estas características, la estructura básica de esta clase es la siguiente
+```
+class DoubleList {
+private:
+    DoubleNode<T> *Head;
+    DoubleNode<T> *Tail;
+    int len;
+```
+
+Se puede recorrer la lista entera preguntando por los nodos siguientes o anteriores del nodo actual
+
+
+
+```
+DoubleNode<T> *pointer = Head;
+for(int i=0;i < len; i++){
+   pointer= pointer.getNext();
+
+}
+
+```
