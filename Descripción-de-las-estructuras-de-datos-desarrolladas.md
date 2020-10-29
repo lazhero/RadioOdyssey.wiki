@@ -11,13 +11,13 @@ Era necesario en multitud de partes contar con una estructura de datos que permi
 ejemplos como: formulación de directorios de archivos, lectura de la metadata, visualización de items, entre muchos más
 ## ¿Como la implementamos?
 Empieza con la clase nodo que contiene una referencia de un nodo adelante y otro atrás de él, tal y como se demuestra a continuación
-`
-class DoubleNode {
-  private:
-      T *Data;
-      DoubleNode<T> *Front;
-      DoubleNode<T> *Back;
-`
+
+`class DoubleNode {`
+  `private:`
+      `T *Data;`
+      `DoubleNode<T> *Front;`
+      `DoubleNode<T> *Back;`
+
 
 
 
