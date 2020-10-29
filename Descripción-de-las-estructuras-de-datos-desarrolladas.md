@@ -14,7 +14,6 @@ Empieza con la clase nodo que contiene una referencia de un nodo adelante y otro
 
 `
 class DoubleNode {
-private:
     T *Data;
     DoubleNode<T> *Front;
     DoubleNode<T> *Back;
