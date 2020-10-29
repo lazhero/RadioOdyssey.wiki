@@ -66,19 +66,20 @@ Para organizar las música por artista se decidió utilizar directamente un copi
 
 
 ***
-### Visualizado de resultados
+### Visualizado de resultados y  Ordenamiento 
 ***
-Ya explicado anteriormente la manera en la que se obtienen los directorios dentro de una carpeta y también sus archivos .mp3 toca entender cómo es que estos resultados se agregan al viewlist de la interfaz
+Ya explicado anteriormente la manera en la que se obtienen los directorios dentro de una carpeta y también sus archivos .mp3 toca entender cómo es que estos resultados se agregan al viewlist de la interfaz,  para esto, primero se llama al método sort que se explicará más adelante, con el objetivo que la lista de resultados que se va a visualizar se presente de manera ordenada, posteriormente se recorre la lista introducida (que consiste en un conjunto directorios de archivos o carpetas) separando cada una de sus partes, para almacenar la dirección que representa, el nombre real, el cual se le eliminan los ceros a la izquierda y se elimina el .mp3 para representarlo visualmente, además se almacena cual era su nombre antes de la transformación para que el programa no tenga dificultades con referenciar el nombre.
+Luego se lee el csv por medio del método "getNextLineWithIn" que retorna la linea correspondiente a la canción del csv que contiene toda la información necesaria, se extrae el campo que contiene la información correspondiente al artista y el género, por último se agregan estos al componente de texto visible.
 
 
 ```
-void Widget::insertListToListView( DoubleList<std::string> listilla,QString listView){
+void Widget::insertListToListView( DoubleList<std::string> lista,QString listView){
 
     sort(&listilla);
     this->csv->startReading();
-    for (int i=0; i< listilla.getLen();i++ ){
+    for (int i=0; i< lista.getLen();i++ ){
 
-        QString dir_info= QString::fromStdString(listilla.get(i)->data());
+        QString dir_info= QString::fromStdString(lista.get(i)->data());
         QString dir_nombre= calculateRealName(dir_info);
         QString dir_rName= dir_nombre;
 
@@ -103,9 +104,33 @@ void Widget::insertListToListView( DoubleList<std::string> listilla,QString list
 
 ```
 
-***
-### Ordenamiento de los resultados
-***
+el método sort utilizado corresponde al algoritmo de insertion sort
+
+```
+void swap(DoubleList<T> *List,int position1, int position2){
+    if(List ==NULL || position1<0 || position1>=List->getLen()  || position2<0 || position2>= List->getLen())return;
+    T  temp=*List->get(position1);
+    List->set(position1,*List->get(position2));
+    List->set(position2,temp);
+}
+
+void sort(DoubleList<T> *List){
+    if(List==NULL)return;
+    if(List->getLen()<=1)return;
+    int j;
+    for(int i=1;i<List->getLen();i++){
+        j=i;
+        while(j>0 && *List->get(j)<* List->get(j-1)){
+            swap(List,j,j-1);
+            j--;
+        }
+    }
+
+}
+
+```
+
+
 
 ***
 ### Reproducción de música y funcionalidades básicas
