@@ -8,7 +8,7 @@ A continuación se procederá a explicar los algoritmos utilizados en este proye
 ***
 ### Manejo de archivos y clasificación por artista 
 ***
-Para manejar los archivos primero deben de encontrarse, para esto existe la clase LocalFileGetter que tiene distintas funcionalidades relacionadas al estudio de directorios de ubicaciones, en primera instancia identifica y crea una lista de directorios relacionados a una ubicación
+Para manejar los archivos primero deben de encontrarse, para esto existe la clase LocalFileGetter que tiene distintas funcionalidades relacionadas al estudio de directorios de ubicaciones, en primera instancia identifica y crea una lista de directorios relacionados a una ubicación, dependiendo del boleano introducido va a buscar por archivos que contengan la extensión .mp3 o únicamente por carpetas.
 
 ```
 DoubleList<std::string> *LocalfileGetter::getRoutesList(bool ISDIRECTORY)
@@ -26,8 +26,11 @@ DoubleList<std::string> *LocalfileGetter::getRoutesList(bool ISDIRECTORY)
     return ReturnList;
 }
 
+
+
+
 ```
-además de identificar los directorios internos de una ubicación también puede retornar un directorio específico de una canción en específico por medio del siguiente método, donde crea una instancia de la clase "Song" , le asigna una dirección encontrada por medio de un string , el cual luego la clase MusicPlayer utilizará para reproducir la canción
+además de identificar los directorios internos de una ubicación también puede retornar un directorio específico de una canción en específico por medio del siguiente método, donde crea una instancia de la clase "Song"* , le asigna una dirección encontrada por medio de un string , el cual luego la clase MusicPlayer utilizará para reproducir la canción  (* la clase Song sirve simplemente para almacenar información)
 
 ```
 Song LocalfileGetter::getSong(QString id)
@@ -56,12 +59,49 @@ void MusicPlayer::addToPlayList(Song song){
 
 ```
 
+Para organizar las música por artista se decidió utilizar directamente un copiado de archivos y creación de carpetas, esto con el fin de facilitar mucho más la tarea de generación de los directorios. Como el  código de re ordenamiento es extenso se procederá a explicar de manera simplificada su comportamiento:
+
+# insertar explicacion aqui
 
 
 
 ***
 ### Visualizado de resultados
 ***
+Ya explicado anteriormente la manera en la que se obtienen los directorios dentro de una carpeta y también sus archivos .mp3 toca entender cómo es que estos resultados se agregan al viewlist de la interfaz
+
+
+```
+void Widget::insertListToListView( DoubleList<std::string> listilla,QString listView){
+
+    sort(&listilla);
+    this->csv->startReading();
+    for (int i=0; i< listilla.getLen();i++ ){
+
+        QString dir_info= QString::fromStdString(listilla.get(i)->data());
+        QString dir_nombre= calculateRealName(dir_info);
+        QString dir_rName= dir_nombre;
+
+        //Quita los ceros del nombre de la cancion
+        if(listView==SongsID){
+             while(dir_nombre.left(1)=="0"){
+                dir_nombre=dir_nombre.right(dir_nombre.length()-1);
+             }
+             DoubleList<std::string>*informacion =this->csv->getNextLineWithIn(dir_nombre.toStdString(),0);
+
+             if(informacion->getLen()>25){
+                 s::string *artista= informacion->get(25);
+                 s::string *genero= informacion->get(40);
+                 QString resultado = dir_nombre .append(QString::fromStdString(*artista));
+                 resultado.append(QString::fromStdString(*genero));
+                 dir_nombre=resultado;
+             }
+       }
+        addThingTo(listView,dir_info,dir_nombre,dir_rName);
+    }
+}
+
+```
 
 ***
 ### Ordenamiento de los resultados
