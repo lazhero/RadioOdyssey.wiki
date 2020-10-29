@@ -6,18 +6,18 @@ A continuación se procederá a explicar los algoritmos utilizados en este proye
 
 
 ***
-## Manejo de archivos y clasificación por artista 
+### Manejo de archivos y clasificación por artista 
 ***
 
 ***
-## Visualizado de resultados
+### Visualizado de resultados
 ***
 
 ***
-## Ordenamiento de los resultados
+### Ordenamiento de los resultados
 ***
 
 ***
-## Reproducción de música y funcionalidades básicas
+### Reproducción de música y funcionalidades básicas
 ***
 
