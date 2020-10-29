@@ -104,7 +104,7 @@ void Widget::insertListToListView( DoubleList<std::string> lista,QString listVie
 
 ```
 
-el método sort utilizado corresponde al algoritmo de insertion sort
+El método "sort" utilizado corresponde al algoritmo de insertion sort, consiste en comparar en primera instancia dos componentes y reordenarlos en caso de que uno sea mayor que otro para luego volver a realizar esta comparación con todos los elementos restantes hasta el inicio de la disposición.
 
 ```
 void swap(DoubleList<T> *List,int position1, int position2){
@@ -136,3 +136,4 @@ void sort(DoubleList<T> *List){
 ### Reproducción de música y funcionalidades básicas
 ***
 
+Para la reproducción de música se utilizó QMediaPlayer, ya que era una de las más sencillas  de utilizar, además de que era una librería propia de QT, antes se observó que para tocar una canción se debe de agregar al playlist, un método asociado captura la pulsación del botón play, este a su vez por medio de un  análisis sencillo decide si llamar o no a "updateScenario" que se encarga, de calcular el uso de memoria, de mover la barra de tiempo y de asociarla a una posición temporal de la canción
