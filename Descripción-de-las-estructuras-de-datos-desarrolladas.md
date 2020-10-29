@@ -18,6 +18,7 @@ private:
     T *Data;
     DoubleNode<T> *Front;
     DoubleNode<T> *Back;
+}
 ``
 
 
