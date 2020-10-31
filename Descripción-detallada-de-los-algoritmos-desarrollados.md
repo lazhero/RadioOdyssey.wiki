@@ -61,7 +61,7 @@ void MusicPlayer::addToPlayList(Song song){
 
 Para organizar las música por artista se decidió utilizar directamente un copiado de archivos y creación de carpetas, esto con el fin de facilitar mucho más la tarea de generación de los directorios. Como el  código de re ordenamiento es extenso se procederá a explicar de manera simplificada su comportamiento:
 
-# insertar explicacion aqui
+Primero se explora linea por linea y se ordena el .csv, con respecto al artista, cuando está de esta manera, crea una carpeta con el nombre, busca de manera continua las canciones que son del mismo artista, procede a  agregarle los ceros restantes (cada archivo es de 6 digitos), llama a la función del filegetter "getSong" y obtiene la canción para posteriormente agregarla.
 
 
 
