@@ -1,0 +1,1 @@
+![](https://github.com/lazhero/RadioOdyssey/blob/master/Criticalidad%20secuencia%20.png)
