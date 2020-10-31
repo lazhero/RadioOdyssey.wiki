@@ -2,7 +2,7 @@
 
 # ALGORITHMS AND DATA STRUCTURES 2
 ## Computer Engineering
-## First project, I semester 2020
+## First project, II semester 2020
 **Profesor: Isaac Ramírez Herrera**
 
 **Students:**
