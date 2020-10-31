@@ -1,1 +1,1 @@
-asd
+[Go to lucidChart](https://lucid.app/invitations/accept/49c51402-fb8f-448c-adec-e6facf48cca2)
